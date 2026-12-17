@@ -184,14 +184,14 @@ Notes:
 {notes}
 
 Question: {question}"""
-      try:
+    try:
         response = ai.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}]
         )
         answer, error = response.choices[0].message.content, False
-    except Exception:
-        answer, error = "Couldn't reach the AI. Check that your Groq API key is pasted correctly at the top of the file.", True
+    except Exception as e:
+        answer, error = f"Couldn't reach the AI: {e}", True
     return {"question": question, "answer": answer, "error": error, "found": found}
 
 
